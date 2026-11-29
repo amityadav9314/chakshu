@@ -7,6 +7,18 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.idea
+.venv/
 .venv.win
 .venv.wsl
+.idea
+
+# Exported models and export intermediates
+models/
+*_saved_model/
+*.onnx
+
+# Tracking / alarm outputs
+*.mp4
+tracks*.csv
+alarms/
+runs/detect_images/

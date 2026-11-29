@@ -1,17 +1,28 @@
 [project]
 name = "chakshu"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Detect and track humans in CCTV footage on CPU/GPU or a Google Coral USB Edge TPU"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "matplotlib>=3.10.7",
+    "numpy>=1.26",
     "opencv-python>=4.12.0.88",
     "rich>=14.2.0",
+    "supervision>=0.25.0",
+]
+
+[project.optional-dependencies]
+# Workstation: training, export and GPU/CPU inference via Ultralytics.
+train = [
+    "matplotlib>=3.10.7",
     "torch>=2.5.1",
     "torchvision>=0.20.1",
-    "pytorch-triton-rocm==3.1.0",
+    "pytorch-triton-rocm==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
     "ultralytics>=8.3.40",
+]
+# Edge device: TFLite runtime used for both the Coral Edge TPU and plain-CPU TFLite inference.
+edgetpu = [
+    "ai-edge-litert>=1.2.0; sys_platform != 'win32'",
 ]
 
 [[tool.uv.index]]
@@ -19,7 +30,8 @@ name = "pytorch-rocm"
 url = "https://download.pytorch.org/whl/rocm6.2"
 explicit = true
 
+# ROCm wheels only exist for Linux x86_64; everywhere else (macOS, Windows, Raspberry Pi) uses PyPI.
 [tool.uv.sources]
-torch = { index = "pytorch-rocm" }
-torchvision = { index = "pytorch-rocm" }
-pytorch-triton-rocm = { index = "pytorch-rocm" }
+torch = { index = "pytorch-rocm", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchvision = { index = "pytorch-rocm", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+pytorch-triton-rocm = { index = "pytorch-rocm", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
